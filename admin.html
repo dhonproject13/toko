@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Toko Geometrika</title>
+<meta name="description" content="Merchandise Geometrika Studio — apparel, gear lapangan, tumbler, alat tulis, dan modul belajar BIM.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f4f0; --surface:#fff; --ink:#15171b; --muted:#70747c; --line:#e3ded6;
+  --accent:#1b3a8f; --accent-soft:#e9eefb; --ok:#1d7a4c; --ok-soft:#e6f3ec;
+  --warn:#9a6207; --warn-soft:#fbf1dd; --info:#2b5fa8; --info-soft:#e8f0fb; --coral:#cc4b1f;
+  --r:10px; --shadow:0 1px 2px rgba(21,23,27,.05), 0 8px 24px -16px rgba(21,23,27,.2);
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Space Grotesk',Inter,sans-serif}
+h1{font-size:1.4rem;margin:0;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:0 0 .15rem;letter-spacing:-.01em}
+h3{font-size:.98rem;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+
+header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header.site .wrap{display:flex;align-items:center;gap:14px;height:74px}
+.logo{width:58px;height:58px;flex:none;object-fit:contain}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500}
+.cartbtn{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:9px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.cartbtn .pill{background:var(--accent);color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11.5px;font-weight:600;padding:0 6px}
+
+.cols{display:grid;grid-template-columns:1fr;gap:24px;padding:18px 0 110px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 340px;align-items:start;padding-bottom:40px}}
+
+.searchbox{position:relative;margin-bottom:14px}
+.searchbox input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 14px 11px 38px;background:var(--surface);font-size:16px}
+.searchbox input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 15px;font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+
+.sectitle{display:flex;align-items:baseline;gap:10px;margin:24px 0 12px}
+.sectitle p{margin:0;color:var(--muted);font-size:13px}.sectitle:first-child{margin-top:0}
+.noresult{padding:40px 10px;text-align:center;color:var(--muted)}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.thumb{aspect-ratio:1/1;background:#f3f1ec;border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:12px;background:#f3f1ec}
+.card .body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.price{font-family:'Space Grotesk';font-weight:600;font-size:1.02rem}
+.price s{color:var(--muted);font-weight:500;font-size:.8rem;margin:0 2px}
+.disc{background:var(--ok-soft);color:var(--ok);border-radius:6px;padding:1px 6px;font-size:.72rem;font-weight:600;font-family:Inter;vertical-align:middle}
+.btn.added{background:var(--ok-soft);color:var(--ok);cursor:default}
+.desc{color:var(--muted);font-size:12.5px;margin:0;line-height:1.45}
+.axis{display:flex;flex-direction:column;gap:5px}
+.axis label{font-size:11px;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:5px 10px;font-size:12px;font-weight:500;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stockline{font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;margin-top:auto}
+.dot{width:7px;height:7px;border-radius:99px;flex:none}
+.btn{border:0;border-radius:8px;padding:11px 14px;font-weight:600;font-size:14px;background:var(--ink);color:#fff;width:100%}
+.btn:disabled{background:#d7d3cb;color:#8b8f96;cursor:not-allowed}
+.btn.accent{background:var(--accent)}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn.wa{background:#1f9d55;display:flex;align-items:center;justify-content:center;gap:8px}
+
+.cart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+@media(min-width:900px){.cart{position:sticky;top:78px}}
+.cart h3{padding:14px 15px;border-bottom:1px solid var(--line);margin:0}
+.citems{max-height:260px;overflow:auto}
+.citem{padding:11px 15px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.citem .n{flex:1;min-width:0}.citem .n b{font-size:13px;font-weight:600;display:block}.citem .n span{font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none}
+.qty button{border:0;background:var(--surface);width:30px;height:30px;color:var(--muted);font-size:16px;line-height:1}
+.qty span{width:26px;text-align:center;font-size:13px;font-weight:600}
+.empty{padding:26px 15px;text-align:center;color:var(--muted);font-size:13.5px}
+.totals{padding:13px 15px;border-bottom:1px solid var(--line);font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+.totals .row{display:flex;justify-content:space-between}
+.totals .row.big{font-family:'Space Grotesk';font-weight:600;font-size:1.05rem;padding-top:6px;border-top:1px dashed var(--line)}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.form{padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:var(--surface);font-size:16px}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.field textarea{resize:vertical;min-height:60px}
+.err{color:var(--coral);font-size:12px;font-weight:500}
+
+.scrim{position:fixed;inset:0;background:rgba(21,23,27,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.modal{background:var(--surface);border-radius:14px;max-width:460px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 24px 60px -20px rgba(0,0,0,.4)}
+.modal header{padding:16px 18px 0}.modal .mb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:13px}
+[hidden]{display:none!important}
+.mobilebar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:10px;align-items:center;box-shadow:0 -6px 20px -12px rgba(0,0,0,.25)}
+@media(min-width:900px){.mobilebar{display:none}}
+.mobilebar .t{flex:1;font-size:13px}.mobilebar .t b{display:block;font-family:'Space Grotesk';font-size:15px}
+.mobilebar .btn{width:auto;padding:11px 18px}
+
+footer.site{border-top:1px solid var(--line);background:var(--surface);padding:22px 0;margin-top:30px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+footer.site a{color:var(--accent);text-decoration:none;font-weight:500}
+</style>
+<style>
+header.site .wrap{height:auto;padding:12px 16px}
+nav.bar{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+nav.bar .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:8px;padding-bottom:8px}
+nav.bar button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 14px;font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--muted)}
+nav.bar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+main.view{padding:16px 0 60px}
+.ocard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.ohead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill{font-size:11.5px;font-weight:600;border-radius:99px;padding:3px 10px;text-transform:capitalize;background:var(--info-soft);color:var(--info)}
+.pill.st-menunggu{background:var(--warn-soft);color:var(--warn)}
+.pill.st-lunas{background:var(--ok-soft);color:var(--ok)}
+.pill.st-dikirim{background:var(--info-soft);color:var(--info)}
+.pill.st-selesai{background:#eee;color:var(--muted)}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13.5px}
+.items{display:flex;flex-direction:column;gap:4px;border-top:1px dashed var(--line);padding-top:8px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions select{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--surface);font-size:15px}
+.actions .btn{width:auto;flex:1 1 auto}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.srow input{width:64px;text-align:center;border:1px solid var(--line);border-radius:7px;padding:6px;font-size:15px}
+textarea.big{width:100%;min-height:120px;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px;font-family:ui-monospace,Menlo,monospace}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:20px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:13.5px;z-index:60;max-width:90vw}
+.noresult{padding:30px 10px;text-align:center;color:var(--muted)}
+.err{white-space:pre-line}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="brand"><h1>Admin Toko Geometrika</h1><small>Pesanan · Stok · Data</small></div>
+  </div>
+</header>
+
+<nav class="bar"><div class="wrap" id="nav">
+  <button type="button" data-view="pesanan" aria-pressed="true">Pesanan</button>
+  <button type="button" data-view="tambah" aria-pressed="false">Tambah dari WA</button>
+  <button type="button" data-view="stok" aria-pressed="false">Stok</button>
+  <button type="button" data-view="data" aria-pressed="false">Data</button>
+</div></nav>
+
+<main class="view"><div class="wrap" id="view"></div></main>
+<div class="toast" id="toast" hidden></div>
+
+<script src="catalog.js"></script>
+<script src="storage.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const ST = ['menunggu', 'lunas', 'dikirim', 'selesai'];
+let view = 'pesanan', fStatus = 'semua';
+
+const fmtDate = s => s ? new Date(s).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '-';
+const normWA = w => { w = String(w || '').replace(/\D/g, ''); return w.startsWith('0') ? '62' + w.slice(1) : w; };
+const waLink = (wa, txt) => `https://wa.me/${wa}?text=${encodeURIComponent(txt)}`;
+let tt;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3000); }
+
+/* ---------- PESANAN ---------- */
+function orderHTML(o) {
+  const items = o.items.map(i =>
+    `<div class="row"><span>${esc(i.name)} · ${esc(i.variant)} × ${i.qty}</span><span>${rp(i.price * i.qty)}</span></div>`).join('');
+  return `<article class="ocard">
+    <div class="ohead"><b>${esc(o.code)}</b><span class="pill st-${o.status}">${esc(o.status)}</span></div>
+    <div class="note">${fmtDate(o.at)} · ${esc(o.cust.nama)} · <a href="${waLink(normWA(o.cust.wa), 'Halo ' + o.cust.nama + ', terkait pesanan ' + o.code + ' di Toko Geometrika.')}" target="_blank" rel="noopener">${esc(o.cust.wa)}</a></div>
+    ${o.cust.alamat ? `<div class="note">📍 ${esc(o.cust.alamat)}</div>` : ''}
+    ${o.cust.catatan ? `<div class="note">📝 ${esc(o.cust.catatan)}</div>` : ''}
+    <div class="items">${items}</div>
+    <div class="row" style="font-weight:600"><span>Total</span><span>${rp(o.total)}</span></div>
+    <div class="actions">
+      <select data-sel="${esc(o.code)}">${ST.map(s => `<option ${s === o.status ? 'selected' : ''}>${s}</option>`).join('')}</select>
+      <button class="btn accent" type="button" data-save="${esc(o.code)}">Simpan status</button>
+      <button class="btn ghost" type="button" data-del="${esc(o.code)}">Hapus</button>
+    </div>
+  </article>`;
+}
+
+async function renderPesanan() {
+  const orders = await Store.getOrders();
+  const count = s => s === 'semua' ? orders.length : orders.filter(o => o.status === s).length;
+  const list = orders.filter(o => fStatus === 'semua' || o.status === fStatus);
+  const chips = ['semua', ...ST].map(s =>
+    `<button class="chip" type="button" aria-pressed="${fStatus === s}" data-f="${s}">${s} (${count(s)})</button>`).join('');
+  return `<div class="chips" style="margin-bottom:12px">${chips}</div>` +
+    (list.length ? list.map(orderHTML).join('') : `<div class="noresult">Belum ada pesanan.</div>`);
+}
+
+/* ---------- TAMBAH DARI WHATSAPP ---------- */
+function parseWA(text) {
+  const T = text.replace(/\r/g, '');
+  const code = (T.match(/Kode:\s*(GEO-[A-Z0-9]+)/i) || [])[1];
+  if (!code) return { error: 'Kode pesanan (GEO-...) tidak ditemukan di teks.' };
+  const total = Number(((T.match(/Total:\s*Rp\s*([\d.]+)/i) || [])[1] || '0').replace(/\./g, ''));
+  const get = k => { const m = T.match(new RegExp('^' + k + ':\\s*(.*)$', 'mi')); return m ? m[1].trim() : ''; };
+  const nama = get('Nama'), wa = normWA(get('WA')), alamat = get('Alamat'), catatan = get('Catatan');
+  const items = [], bad = [];
+  T.split('\n').forEach(l => {
+    const m = l.match(/^-\s*(.+?)\s*\|\s*(.+?)\s*\|\s*(\d+)\s*x/);
+    if (!m) return;
+    const p = PRODUCTS.find(x => x.name.toLowerCase() === m[1].toLowerCase());
+    if (!p) { bad.push(m[1]); return; }
+    items.push({ pid: p.id, name: p.name, variant: m[2], qty: Number(m[3]), price: salePrice(p), physical: !!p.physical });
+  });
+  if (bad.length) return { error: 'Produk tidak dikenali: ' + bad.join(', ') + '\nCek nama produk di catalog.js.' };
+  if (!items.length) return { error: 'Daftar item tidak terbaca.' };
+  return { order: {
+    code, at: new Date().toISOString(), status: 'menunggu',
+    cust: { nama, wa, alamat, catatan },
+    items: items.map(({ physical, ...r }) => r),
+    total, deducted: false, physical: items.some(i => i.physical)
+  } };
+}
+
+async function saveFromWA() {
+  const res = parseWA($('wa-in').value);
+  if (res.error) return alert(res.error);
+  if (await Store.getOrder(res.order.code)) return alert('Pesanan ' + res.order.code + ' sudah ada.');
+  await Store.addOrder(res.order);
+  $('wa-in').value = '';
+  toast('Pesanan ' + res.order.code + ' tersimpan');
+  fStatus = 'semua'; switchView('pesanan');
+}
+
+/* ---------- STOK ---------- */
+async function renderStok() {
+  const stock = await Store.getStock();
+  const rows = stockedProducts().map(p => `<div class="ocard">
+      <b>${esc(p.name)}</b><span class="note">${esc(p.code)}</span>
+      ${combos(p).map(c => {
+        const v = (stock[p.id] || {})[c] ?? 0;
+        return `<div class="srow"><span>${esc(c)}</span>
+          <div class="qty">
+            <button type="button" data-d="${p.id}|${esc(c)}|-1">−</button>
+            <input type="number" min="0" value="${v}" data-set="${p.id}|${esc(c)}">
+            <button type="button" data-d="${p.id}|${esc(c)}|1">+</button>
+          </div></div>`;
+      }).join('')}
+    </div>`).join('');
+  return `<div class="actions" style="margin-bottom:12px">
+      <button class="btn ghost" type="button" data-seed>Isi varian yang belum ada (stok 0)</button></div>` +
+    (rows || `<div class="noresult">Belum ada produk berstok.</div>`);
+}
+
+/* ---------- DATA ---------- */
+async function renderData() {
+  const i = await Store.info();
+  return `
+  <div class="ocard"><b>Ringkasan</b>
+    <div class="note">${i.orders} pesanan · ${i.produkBerstok} produk berstok · ${i.ukuran}<br>Terakhir diubah: ${fmtDate(i.updated)}</div></div>
+  <div class="ocard"><b>Export (kirim ke HP admin lain)</b>
+    <p class="note">Buat teks data, lalu salin dan kirim lewat WhatsApp ke HP admin lain.</p>
+    <div class="actions"><button class="btn" type="button" data-export>Buat teks export</button></div>
+    <textarea class="big" id="exp" readonly></textarea></div>
+  <div class="ocard"><b>Import (dari HP admin lain)</b>
+    <textarea class="big" id="imp" placeholder="Tempel teks export di sini"></textarea>
+    <div class="actions">
+      <label><input type="radio" name="mode" value="merge" checked> Gabung</label>
+      <label><input type="radio" name="mode" value="replace"> Ganti semua</label>
+    </div>
+    <div class="actions"><button class="btn accent" type="button" data-import>Import</button></div></div>
+  <div class="ocard"><b>Hapus semua data di HP ini</b>
+    <p class="note">Pesanan dan stok di HP ini akan hilang. Export dulu sebelum menghapus.</p>
+    <div class="actions"><button class="btn ghost" type="button" data-reset>Hapus semua data</button></div></div>`;
+}
+
+/* ---------- ROUTER ---------- */
+const VIEWS = {
+  pesanan: renderPesanan,
+  tambah: async () => `<div class="ocard"><b>Tempel pesan WhatsApp</b>
+      <p class="note">Salin seluruh pesan dari WhatsApp (pesan dari pembeli), lalu tempel di sini.</p>
+      <textarea class="big" id="wa-in"></textarea>
+      <div class="actions"><button class="btn accent" type="button" data-parse>Simpan pesanan</button></div></div>`,
+  stok: renderStok,
+  data: renderData
+};
+
+async function switchView(v) {
+  view = v;
+  document.querySelectorAll('#nav button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  $('view').innerHTML = await VIEWS[v]();
+}
+
+$('nav').onclick = e => { const b = e.target.closest('[data-view]'); if (b) switchView(b.dataset.view); };
+
+$('view').onclick = async e => {
+  const t = e.target.closest('button, [data-f]');
+  if (!t) return;
+  const d = t.dataset;
+  if (d.f) { fStatus = d.f; return switchView('pesanan'); }
+  if (d.save) {
+    const next = document.querySelector(`[data-sel="${CSS.escape(d.save)}"]`).value;
+    const r = await Store.setOrderStatus(d.save, next);
+    if (!r.ok) {
+      alert('Stok belum cukup:\n' + r.kurang.map(k => `- ${k.nama} (${k.variant}): minta ${k.diminta}, tersedia ${k.tersedia}`).join('\n'));
+      return;
+    }
+    toast('Status ' + d.save + ' → ' + next);
+    return switchView('pesanan');
+  }
+  if (d.del) {
+    if (!confirm('Hapus pesanan ' + d.del + '?')) return;
+    await Store.deleteOrder(d.del);
+    return switchView('pesanan');
+  }
+  if (d.parse !== undefined) return saveFromWA();
+  if (d.seed !== undefined) { await Store.seedStock(0); toast('Varian yang belum ada sudah dibuat (stok 0)'); return switchView('stok'); }
+  if (d.d) {
+    const [pid, variant, delta] = d.d.split('|');
+    await Store.addQty(pid, variant, Number(delta));
+    return switchView('stok');
+  }
+  if (d.export !== undefined) { $('exp').value = await Store.exportJSON(); $('exp').select(); return; }
+  if (d.import !== undefined) {
+    const mode = document.querySelector('input[name=mode]:checked').value;
+    if (mode === 'replace' && !confirm('Ganti SEMUA data di HP ini dengan data import?')) return;
+    const r = await Store.importJSON($('imp').value, mode);
+    if (!r.ok) return alert(r.error);
+    toast(mode === 'merge' ? r.orders + ' pesanan baru ditambahkan' : 'Data diganti');
+    return switchView('pesanan');
+  }
+  if (d.reset !== undefined) {
+    if (!confirm('Hapus semua pesanan dan stok di HP ini?')) return;
+    await Store.reset();
+    return switchView('data');
+  }
+};
+
+$('view').onchange = async e => {
+  const inp = e.target.closest('[data-set]');
+  if (!inp) return;
+  const [pid, variant] = inp.dataset.set.split('|');
+  await Store.setQty(pid, variant, Number(inp.value));
+  toast('Stok disimpan');
+};
+
+switchView('pesanan');
+</script>
+</body>
+</html>

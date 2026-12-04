@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toko Geometrika</title>
+<meta name="description" content="Merchandise Geometrika Studio — apparel, gear lapangan, tumbler, alat tulis, dan modul belajar BIM.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --bg:#f6f4f0; --surface:#fff; --ink:#15171b; --muted:#70747c; --line:#e3ded6;
+  --accent:#1b3a8f; --accent-soft:#e9eefb; --ok:#1d7a4c; --ok-soft:#e6f3ec;
+  --warn:#9a6207; --warn-soft:#fbf1dd; --info:#2b5fa8; --info-soft:#e8f0fb; --coral:#cc4b1f;
+  --r:10px; --shadow:0 1px 2px rgba(21,23,27,.05), 0 8px 24px -16px rgba(21,23,27,.2);
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Space Grotesk',Inter,sans-serif}
+h1{font-size:1.4rem;margin:0;letter-spacing:-.02em}
+h2{font-size:1.15rem;margin:0 0 .15rem;letter-spacing:-.01em}
+h3{font-size:.98rem;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 16px}
+
+header.site{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+header.site .wrap{display:flex;align-items:center;gap:14px;height:74px}
+.logo{width:58px;height:58px;flex:none;object-fit:contain}
+.brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:500}
+.cartbtn{margin-left:auto;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:9px 14px;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px}
+.cartbtn .pill{background:var(--accent);color:#fff;border-radius:99px;min-width:20px;height:20px;display:grid;place-items:center;font-size:11.5px;font-weight:600;padding:0 6px}
+
+.cols{display:grid;grid-template-columns:1fr;gap:24px;padding:18px 0 110px}
+@media(min-width:900px){.cols{grid-template-columns:1fr 340px;align-items:start;padding-bottom:40px}}
+
+.searchbox{position:relative;margin-bottom:14px}
+.searchbox input{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 14px 11px 38px;background:var(--surface);font-size:16px}
+.searchbox input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.searchbox svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted)}
+
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
+.tabs button{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:7px 15px;font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}
+
+.sectitle{display:flex;align-items:baseline;gap:10px;margin:24px 0 12px}
+.sectitle p{margin:0;color:var(--muted);font-size:13px}.sectitle:first-child{margin-top:0}
+.noresult{padding:40px 10px;text-align:center;color:var(--muted)}
+
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(225px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+.thumb{aspect-ratio:1/1;background:#f3f1ec;border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .ph{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;text-align:center;padding:12px;background:#f3f1ec}
+.card .body{padding:12px 13px 13px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--muted)}
+.price{font-family:'Space Grotesk';font-weight:600;font-size:1.02rem}
+.price s{color:var(--muted);font-weight:500;font-size:.8rem;margin:0 2px}
+.disc{background:var(--ok-soft);color:var(--ok);border-radius:6px;padding:1px 6px;font-size:.72rem;font-weight:600;font-family:Inter;vertical-align:middle}
+.btn.added{background:var(--ok-soft);color:var(--ok);cursor:default}
+.desc{color:var(--muted);font-size:12.5px;margin:0;line-height:1.45}
+.axis{display:flex;flex-direction:column;gap:5px}
+.axis label{font-size:11px;color:var(--muted);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:7px;padding:5px 10px;font-size:12px;font-weight:500;color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.stockline{font-size:12px;font-weight:500;display:flex;align-items:center;gap:6px;margin-top:auto}
+.dot{width:7px;height:7px;border-radius:99px;flex:none}
+.btn{border:0;border-radius:8px;padding:11px 14px;font-weight:600;font-size:14px;background:var(--ink);color:#fff;width:100%}
+.btn:disabled{background:#d7d3cb;color:#8b8f96;cursor:not-allowed}
+.btn.accent{background:var(--accent)}
+.btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.btn.wa{background:#1f9d55;display:flex;align-items:center;justify-content:center;gap:8px}
+
+.cart{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+@media(min-width:900px){.cart{position:sticky;top:78px}}
+.cart h3{padding:14px 15px;border-bottom:1px solid var(--line);margin:0}
+.citems{max-height:260px;overflow:auto}
+.citem{padding:11px 15px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start}
+.citem .n{flex:1;min-width:0}.citem .n b{font-size:13px;font-weight:600;display:block}.citem .n span{font-size:12px;color:var(--muted)}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:7px;overflow:hidden;flex:none}
+.qty button{border:0;background:var(--surface);width:30px;height:30px;color:var(--muted);font-size:16px;line-height:1}
+.qty span{width:26px;text-align:center;font-size:13px;font-weight:600}
+.empty{padding:26px 15px;text-align:center;color:var(--muted);font-size:13.5px}
+.totals{padding:13px 15px;border-bottom:1px solid var(--line);font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+.totals .row{display:flex;justify-content:space-between}
+.totals .row.big{font-family:'Space Grotesk';font-weight:600;font-size:1.05rem;padding-top:6px;border-top:1px dashed var(--line)}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
+.form{padding:14px 15px;display:flex;flex-direction:column;gap:10px}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:4px}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px 11px;background:var(--surface);font-size:16px}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.field textarea{resize:vertical;min-height:60px}
+.err{color:var(--coral);font-size:12px;font-weight:500}
+
+.scrim{position:fixed;inset:0;background:rgba(21,23,27,.5);display:grid;place-items:center;padding:16px;z-index:50}
+.modal{background:var(--surface);border-radius:14px;max-width:460px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 24px 60px -20px rgba(0,0,0,.4)}
+.modal header{padding:16px 18px 0}.modal .mb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:13px}
+[hidden]{display:none!important}
+.mobilebar{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:40;display:flex;gap:10px;align-items:center;box-shadow:0 -6px 20px -12px rgba(0,0,0,.25)}
+@media(min-width:900px){.mobilebar{display:none}}
+.mobilebar .t{flex:1;font-size:13px}.mobilebar .t b{display:block;font-family:'Space Grotesk';font-size:15px}
+.mobilebar .btn{width:auto;padding:11px 18px}
+
+footer.site{border-top:1px solid var(--line);background:var(--surface);padding:22px 0;margin-top:30px}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--muted)}
+footer.site a{color:var(--accent);text-decoration:none;font-weight:500}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <img class="logo" src="img/logo.png" alt="Geometrika Studio" onerror="this.style.display='none'">
+    <div class="brand"><h1>Toko Geometrika</h1><small id="tagline"></small></div>
+    <button class="cartbtn" id="cartbtn" type="button">Keranjang <span class="pill" id="cartcount">0</span></button>
+  </div>
+</header>
+
+<div class="wrap"><div class="cols">
+  <main>
+    <div class="searchbox">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Cari produk atau kode" autocomplete="off">
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="list"></div>
+  </main>
+
+  <aside class="cart" id="cart">
+    <h3>Keranjang</h3>
+    <div class="citems" id="citems"></div>
+    <div class="totals" id="totals"></div>
+    <form class="form" id="form" novalidate>
+      <div class="field"><label for="f-nama">Nama pemesan</label><input id="f-nama" autocomplete="name"></div>
+      <div class="field"><label for="f-wa">No. WhatsApp</label><input id="f-wa" inputmode="tel" autocomplete="tel"></div>
+      <div class="field" id="f-alamat-wrap"><label for="f-alamat">Alamat pengiriman</label><textarea id="f-alamat"></textarea></div>
+      <div class="field"><label for="f-catatan">Catatan (opsional)</label><textarea id="f-catatan"></textarea></div>
+      <div class="err" id="err"></div>
+      <button class="btn wa" type="submit" id="checkout">Pesan via WhatsApp</button>
+      <p class="note">Pesananmu dikirim ke WhatsApp toko. Admin akan membalas dengan total akhir dan cara pembayaran.</p>
+    </form>
+  </aside>
+</div></div>
+
+<div class="mobilebar">
+  <div class="t"><b id="mb-total">Rp 0</b><span id="mb-count">0 item</span></div>
+  <button class="btn" id="mb-go" type="button">Lihat &amp; pesan</button>
+</div>
+
+<div class="scrim" id="done" hidden>
+  <div class="modal">
+    <header><h2>Pesanan siap dikirim</h2><p class="note">Kode pesanan: <b id="done-code"></b></p></header>
+    <div class="mb">
+      <p class="note">Tekan tombol di bawah untuk mengirim detail pesanan ke WhatsApp toko. Pesanan baru tercatat di toko setelah pesan ini terkirim.</p>
+      <a class="btn wa" id="done-wa" target="_blank" rel="noopener">Kirim ke WhatsApp</a>
+      <button class="btn ghost" id="done-close" type="button">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <span>© Geometrika Studio · Jombang</span>
+    <a id="ft-wa" href="#" target="_blank" rel="noopener">Tanya via WhatsApp</a>
+  </div>
+</footer>
+
+<script src="catalog.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const CART_KEY = 'toko-geometrika-cart';
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (e) { cart = []; }
+let cat = 'all', q = '', lastMsg = '';
+const sel = {};                       // pilihan varian per produk: sel[pid][namaAxis] = nilai
+const saveCart = () => localStorage.setItem(CART_KEY, JSON.stringify(cart));
+const axesOf = p => p.axes || [];
+
+function pick(p) {
+  const s = sel[p.id] || (sel[p.id] = {});
+  return axesOf(p).map(a => s[a.n] || a.o[0]);
+}
+function variantOf(p) { return axesOf(p).length ? pick(p).join(' / ') : '-'; }
+function imageOf(p) {
+  const vals = pick(p);
+  if (p.vimg) for (const v of vals) if (p.vimg[v]) return p.vimg[v];
+  return p.img;
+}
+function inCart(p, v) { return cart.find(i => i.pid === p.id && i.v === v); }
+
+function renderTabs() {
+  $('tabs').innerHTML = CATS.map(c =>
+    `<button type="button" aria-pressed="${c.id === cat}" data-cat="${c.id}">${esc(c.n)}</button>`).join('');
+}
+
+function filtered() {
+  const k = q.trim().toLowerCase();
+  return PRODUCTS.filter(p =>
+    (cat === 'all' || p.cat === cat) &&
+    (!k || (p.name + ' ' + p.desc + ' ' + p.code).toLowerCase().includes(k)));
+}
+
+function statusHTML(p) {
+  const s = STATUS_LABEL[p.status] || { t: p.status, c: 'warn' };
+  const color = { ok: 'var(--ok)', warn: 'var(--warn)', coral: 'var(--coral)' }[s.c] || 'var(--muted)';
+  return `<span class="stockline"><span class="dot" style="background:${color}"></span><span style="color:${color}">${esc(s.t)}</span></span>`;
+}
+
+function card(p) {
+  const v = variantOf(p), ok = canOrder(p), added = !!inCart(p, v), sp = salePrice(p);
+  const cur = sel[p.id] || {};
+  const chips = axesOf(p).map(a => {
+    const val = cur[a.n] || a.o[0];
+    if (a.o.length < 2) return `<div class="axis"><label>${esc(a.n)}</label><b style="font-size:13px">${esc(val)}</b></div>`;
+    return `<div class="axis"><label>${esc(a.n)}</label><div class="chips">${a.o.map(o =>
+      `<button type="button" class="chip" aria-pressed="${o === val}" data-pid="${p.id}" data-axis="${esc(a.n)}" data-val="${esc(o)}">${esc(o)}</button>`
+    ).join('')}</div></div>`;
+  }).join('');
+  const price = p.price > 0
+    ? `<div class="price">${rp(sp)}${p.disc ? ` <s>${rp(p.price)}</s> <span class="disc">−${p.disc}%</span>` : ''}</div>`
+    : `<div class="price">Hubungi kami</div>`;
+  const btn = !ok ? `<button class="btn" type="button" disabled>Belum tersedia</button>`
+    : added ? `<button class="btn added" type="button" disabled>✓ Sudah di keranjang</button>`
+    : `<button class="btn" type="button" data-add="${p.id}">Tambah ke keranjang</button>`;
+  const style = p.fit === 'contain' ? 'object-fit:contain;padding:10px' : '';
+  return `<article class="card">
+    <div class="thumb"><img src="img/${esc(imageOf(p))}" alt="${esc(p.name)}" loading="lazy" style="${style}"
+      onerror="this.closest('.thumb').classList.add('noimg');this.remove()"></div>
+    <div class="body">
+      <span class="tag">${esc(p.code)}</span>
+      <h3>${esc(p.name)}</h3>
+      <p class="desc">${esc(p.desc)}</p>
+      ${price}
+      ${chips}
+      ${statusHTML(p)}
+      ${btn}
+    </div>
+  </article>`;
+}
+
+function render() {
+  renderTabs();
+  const list = filtered();
+  $('list').innerHTML = list.length
+    ? `<div class="grid">${list.map(card).join('')}</div>`
+    : `<div class="noresult">Produk tidak ditemukan.</div>`;
+}
+
+function renderCart() {
+  const items = cart.map((i, idx) => ({ i, idx, p: prod(i.pid) })).filter(x => x.p);
+  const total = items.reduce((a, x) => a + salePrice(x.p) * x.i.qty, 0);
+  const count = items.reduce((a, x) => a + x.i.qty, 0);
+  $('cartcount').textContent = count;
+  $('mb-count').textContent = count + ' item';
+  $('mb-total').textContent = rp(total);
+  $('citems').innerHTML = items.length
+    ? items.map(({ i, idx, p }) => `<div class="citem">
+        <div class="n"><b>${esc(p.name)}</b><span>${esc(i.v)} · ${rp(salePrice(p))}</span></div>
+        <div class="qty"><button type="button" data-dec="${idx}">−</button><span>${i.qty}</span><button type="button" data-inc="${idx}">+</button></div>
+      </div>`).join('')
+    : `<div class="empty">Keranjang masih kosong.</div>`;
+  $('totals').innerHTML = `
+    <div class="row"><span>Subtotal</span><span>${rp(total)}</span></div>
+    <div class="row big"><span>Total</span><span>${rp(total)}</span></div>
+    <p class="note">Ongkir dihitung admin setelah alamat dikonfirmasi.</p>`;
+  $('f-alamat-wrap').hidden = !items.some(x => x.p.physical);
+  $('checkout').disabled = !items.length;
+}
+
+function addItem(pid) {
+  const p = prod(pid), v = variantOf(p);
+  const it = inCart(p, v);
+  if (it) it.qty++; else cart.push({ pid, v, qty: 1 });
+  saveCart(); render(); renderCart();
+}
+
+function setErr(msg) { $('err').textContent = msg; }
+
+$('form').addEventListener('submit', e => {
+  e.preventDefault();
+  setErr('');
+  const items = cart.map(i => ({ i, p: prod(i.pid) })).filter(x => x.p);
+  if (!items.length) return setErr('Keranjang masih kosong.');
+  const nama = $('f-nama').value.trim();
+  const wa = $('f-wa').value.replace(/\D/g, '');
+  const alamat = $('f-alamat').value.trim().replace(/\n+/g, ', ');
+  const catatan = $('f-catatan').value.trim().replace(/\n+/g, ', ');
+  const phys = items.some(x => x.p.physical);
+  if (!nama) return setErr('Nama pemesan wajib diisi.');
+  if (wa.length < 9) return setErr('Nomor WhatsApp belum valid.');
+  if (phys && !alamat) return setErr('Alamat pengiriman wajib diisi untuk produk fisik.');
+
+  const code = 'GEO-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 4).toUpperCase();
+  const total = items.reduce((a, x) => a + salePrice(x.p) * x.i.qty, 0);
+  const lines = items.map(x => `- ${x.p.name} | ${x.i.v} | ${x.i.qty} x ${rp(salePrice(x.p))}`).join('\n');
+  lastMsg = `Halo Geometrika, saya mau pesan.\nKode: ${code}\n\nItem:\n${lines}\n\nTotal: ${rp(total)}\nNama: ${nama}\nWA: ${wa}\n` +
+    (phys ? `Alamat: ${alamat}\n` : '') +
+    (catatan ? `Catatan: ${catatan}\n` : '') +
+    `\nMohon info ongkir dan cara pembayaran. Terima kasih.`;
+
+  $('done-code').textContent = code;
+  $('done-wa').href = `https://wa.me/${TOKO.waTujuan}?text=${encodeURIComponent(lastMsg)}`;
+  $('done').hidden = false;
+  cart = []; saveCart(); render(); renderCart();
+});
+
+$('done-close').onclick = () => { $('done').hidden = true; };
+$('cartbtn').onclick = () => $('cart').scrollIntoView({ behavior: 'smooth' });
+$('mb-go').onclick = () => $('cart').scrollIntoView({ behavior: 'smooth' });
+$('q').oninput = e => { q = e.target.value; render(); };
+
+$('tabs').onclick = e => {
+  const t = e.target.closest('[data-cat]');
+  if (t) { cat = t.dataset.cat; render(); }
+};
+
+$('list').onclick = e => {
+  const add = e.target.closest('[data-add]');
+  if (add) return addItem(add.dataset.add);
+  const ax = e.target.closest('[data-axis]');
+  if (ax) {
+    const p = prod(ax.dataset.pid);
+    (sel[p.id] || (sel[p.id] = {}))[ax.dataset.axis] = ax.dataset.val;
+    render();
+  }
+};
+
+$('citems').onclick = e => {
+  const inc = e.target.closest('[data-inc]');
+  const dec = e.target.closest('[data-dec]');
+  if (inc) cart[+inc.dataset.inc].qty++;
+  if (dec) {
+    const it = cart[+dec.dataset.dec];
+    it.qty--;
+    if (it.qty <= 0) cart.splice(+dec.dataset.dec, 1);
+  }
+  if (inc || dec) { saveCart(); render(); renderCart(); }
+};
+
+$('ft-wa').href = `https://wa.me/${TOKO.waTujuan}`;
+$('tagline').textContent = TOKO.tagline;
+render();
+renderCart();
+</script>
+</body>
+</html>
